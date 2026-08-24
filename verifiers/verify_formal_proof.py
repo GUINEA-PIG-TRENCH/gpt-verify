@@ -4,27 +4,34 @@ are sorry-free, and that CI verified them on the cited commit.
 
 Fails loudly (nonzero exit) on any mismatch.
 """
-import argparse, base64, json, subprocess, sys
+import argparse, base64, json, os, subprocess, sys, urllib.request
 
 REPO = "COMMENCINGTHESCOURGE/erdos-straus-solver"
 BRANCH = "master"
 
 
+def _gh_headers():
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    h = {"Accept": "application/vnd.github+json", "User-Agent": "gpt-verify"}
+    if tok:
+        h["Authorization"] = f"Bearer {tok}"
+    return h
+
+
 def gh_api(path):
-    r = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
-    if r.returncode != 0:
-        print(f"[ERROR] gh api {path}: {r.stderr.strip()[:200]}")
-        sys.exit(2)
-    return json.loads(r.stdout)
+    url = f"https://api.github.com/{path}"
+    req = urllib.request.Request(url, headers=_gh_headers())
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode())
 
 
 def fetch_file(commit, path):
-    r = subprocess.run(
-        ["gh", "api", f"repos/{REPO}/contents/{path}?ref={commit}"],
-        capture_output=True, text=True, timeout=60)
-    if r.returncode != 0:
+    try:
+        data = gh_api(f"repos/{REPO}/contents/{path}?ref={commit}")
+        return base64.b64decode(data["content"]).decode("utf-8", "replace")
+    except Exception as e:
+        print(f"  [warn] fetch {path}@{commit[:7]}: {e}")
         return None
-    return base64.b64decode(json.loads(r.stdout)["content"]).decode("utf-8", "replace")
 
 
 def check_theorem(source, name):

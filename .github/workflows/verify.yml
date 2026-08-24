@@ -13,5 +13,6 @@ jobs:
         run: |
           python verifiers/verify_fractype.py
           python verifiers/verify_mod9_stratification.py
+          python verifiers/verify_formal_proof.py
       - name: Render README table
         run: python render_readme.py

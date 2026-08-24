@@ -1,0 +1,31 @@
+# gpt-verify — Empirical Claim & Verification Registry
+
+> **Verified, not vibes.** Machine-checked verification records for research claims, compute benchmarks, and structural representations. Every claim maps to a reproducible command and a live artifact.
+
+| Claim ID | Category | Claim | Evidence | Local Reproduction | Status |
+|---|---|---|---|---|---|
+| `CLAIM-001` | representation | FracType canonical schema renders all 8 VinculumRole variants (GROUPING, DIVISION, MULTIPLICATION, REPETITION, RADICAL, CONJUGATE, COMPLEMENT, NEGATION) with correct distinguishing bar glyphs — 8/8 pass | [commencethescourge/fractype-v3-microfrac-training](https://www.kaggle.com/code/commencethescourge/fractype-v3-microfrac-training) | `python verifiers/verify_fractype.py` | **VERIFIED** |
+| `CLAIM-002` | representation | Prototype typing machine resolves contractions (NEGATION), 5+ digit numbers (GROUPING), and snippets (REPETITION) with all bracket ghosts swallowed (0 pending) at 1.0217 raw-to-emitted char ratio | [commencethescourge/fractype-v3-microfrac-training](https://www.kaggle.com/code/commencethescourge/fractype-v3-microfrac-training) | `python verifiers/verify_fractype.py --typing-only` | **VERIFIED** |
+| `CLAIM-003` | number-theory | mod9 x3 breach detector stratifies exactly: p divisible by 3 breaches at rate 1.0000 (27/27), p coprime to 3 breaches at uniform rate 0.3333 (18/54); stratification gap 0.6667 | [commencethescourge/fractype-v3-microfrac-training](https://www.kaggle.com/code/commencethescourge/fractype-v3-microfrac-training) | `python verifiers/verify_mod9_stratification.py` | **VERIFIED** |
+| `CLAIM-004` | number-theory | Erdos-Straus hot-corridor sieve verified to ~8x10^13 without counterexample | [commencethescourge/erdos-t4-sieve](https://www.kaggle.com/code/commencethescourge/erdos-t4-sieve) | `python verifiers/verify_erdos_straus.py --target 8e13` | UNVERIFIED |
+
+## Reproduction
+
+```bash
+python verify.py --validate-only          # schema check
+python verifiers/verify_fractype.py       # CLAIM-001/002
+python verifiers/verify_mod9_stratification.py  # CLAIM-003
+```
+
+## Registry Policy
+
+1. **No claim enters VERIFIED without an executed run** — either a Kaggle kernel stdout capture or a local verifier pass.
+2. **UNVERIFIED claims stay visible.** They render in the table with their intended reproduction path.
+3. **Evidence URLs are checked before entry.** A dead link is worse than no registry.
+4. **Verifiers must fail loudly.** Exit nonzero on any mismatch.
+
+## Cross-repo badge
+
+```markdown
+[![Verified by gpt-verify](https://img.shields.io/badge/evidence-gpt--verify-success)](https://github.com/GUINEA-PIG-TRENCH/gpt-verify)
+```

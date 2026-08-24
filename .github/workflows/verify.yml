@@ -1,0 +1,17 @@
+name: verify
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Validate registry schema
+        run: python verify.py --validate-only
+      - name: Run verified claims (expected-fail claims must be UNVERIFIED status)
+        run: |
+          python verifiers/verify_fractype.py
+          python verifiers/verify_mod9_stratification.py
+      - name: Render README table
+        run: python render_readme.py

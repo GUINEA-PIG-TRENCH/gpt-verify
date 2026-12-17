@@ -3,7 +3,7 @@
 import argparse, json, subprocess, sys
 from pathlib import Path
 
-REQUIRED = {"id","claim","category","kernel_ref","evidence_url","status","date","reproducible_command"}
+REQUIRED = {"id","claim","category","kernel_ref","evidence_url","status","date","reproducible_command","scope","limitation"}
 
 def load_claims(path):
     claims = []

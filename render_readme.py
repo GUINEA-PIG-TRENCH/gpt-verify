@@ -18,6 +18,8 @@ FOOTER = """
 python verify.py --validate-only          # schema check
 python verifiers/verify_fractype.py       # CLAIM-001/002
 python verifiers/verify_mod9_stratification.py  # CLAIM-003
+python verifiers/verify_ascii_builds.py       # CLAIM-008
+python verifiers/verify_terrain_smoke.py      # CLAIM-009
 ```
 
 ## Registry Policy
